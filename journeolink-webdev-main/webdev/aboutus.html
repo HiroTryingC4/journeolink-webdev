@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JourneoLink — About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f6f6;
+      --accent:#d9a86d;
+      --green-1:#3f5a33;
+      --tan:#e3b66d;
+      --muted:#6b6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:#111}
+    a{color:inherit;text-decoration:none}
+
+    .site-header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 28px;background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:20;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#ffdca8);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#2a2a2a;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06)
+    }
+    .brand .name{font-weight:700}
+
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .nav-actions a{padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);background:#fff;font-weight:600;color:#222}
+
+    /* hero */
+    .hero{
+      height:300px;background-image:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1900&auto=format&fit=crop&ixlib=rb-4.0.3&s=0a2f81413c2d8418f1c7edc1a2ef7d2b');
+      background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative;
+    }
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35));}
+    .hero-inner{position:relative;color:#fff;text-align:center;max-width:900px;padding:0 20px}
+    .hero-inner h1{margin:0;font-size:28px;font-weight:800}
+    .hero-inner p{margin:10px 0 0;color:rgba(255,255,255,0.9);max-width:760px}
+
+    /* content */
+    .container{max-width:900px;margin:36px auto;padding:0 20px}
+    .lead{background:#fff;padding:28px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,0.06);color:#222}
+    .lead p{line-height:1.6;color:var(--muted);margin:0 0 18px}
+    .section-title{text-align:center;margin:26px 0 8px;font-weight:700}
+    .center{text-align:center}
+
+    .card{background:#fff;padding:18px;border-radius:6px;margin-top:14px;box-shadow:0 8px 20px rgba(0,0,0,0.04)}
+    .mission{font-weight:600;margin:6px 0 12px}
+    .values{list-style:none;padding:0;margin:6px 0 0}
+    .values li{margin:8px 0;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+    .check{width:18px;height:18px;flex-shrink:0;color:var(--green-1);font-weight:700}
+
+    /* tan CTA + footer */
+    .tan-section{background:var(--tan);color:#111;padding:44px 20px}
+    .tan-inner{max-width:1100px;margin:0 auto;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+    .tan-left{flex:1;min-width:260px}
+    .tan-left h2{font-size:28px;margin:0 0 10px}
+    .tan-left p{color:#2a2a2a}
+    .tan-cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn-light{background:#fff;color:#222}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.12);color:#111}
+
+    .tan-right{min-width:220px}
+    .quick-links{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .quick-links a{color:#111;font-size:14px}
+
+    footer.site-footer{background:#c99a58;padding:18px 20px;color:#111}
+    .brand-row{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(0,0,0,0.06);padding-top:12px}
+    .socials{display:flex;gap:10px;align-items:center}
+    .socials a{display:inline-flex;width:36px;height:36px;border-radius:50%;background:#111;align-items:center;justify-content:center;text-decoration:none;transition:transform .12s ease}
+    .socials .icon{width:16px;height:16px;fill:#fff;transition:fill .12s ease,transform .12s ease}
+    .socials a.facebook:hover .icon{fill:#1877F2;transform:scale(1.05)}
+    @media (max-width:820px){
+      .tan-inner{flex-direction:column;align-items:flex-start}
+      .brand-row{flex-direction:column;align-items:flex-start;gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <div class="logo">JL</div>
+      <div class="name">JourneoLink</div>
+    </div>
+
+    <nav class="nav-actions" role="navigation" aria-label="Top">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Blog</a>
+      <a href="#">Log In</a>
+      <a href="#">Sign Up</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="About hero">
+      <div class="hero-inner">
+        <h1>Your Journey Begins the Moment You Decide to Explore.</h1>
+        <p>Discover, book, and explore Quezon City's best spots instantly — JourneoLink makes every local adventure simple and seamless.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="lead">
+        <p>At JourneoLink, we believe that every journey should be as smooth and memorable as the destination itself. Born out of a passion for exploration and convenience, our mission is to simplify the way people discover, plan, and experience their adventures within Quezon City. We bring together a diverse community of travelers and local services — bridging the gap between curiosity and convenience.</p>
+      </div>
+
+      <h3 class="section-title">Our Mission</h3>
+      <div class="card center">
+        <div class="mission">To make travel easier, faster, and more connected — empowering travelers to focus on what truly matters.</div>
+      </div>
+
+      <h3 class="section-title">Our Values</h3>
+      <div class="card">
+        <ul class="values">
+          <li><span class="check">✓</span> Travel made easy for everyone, everywhere.</li>
+          <li><span class="check">✓</span> Constantly improving to deliver smarter travel solutions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="tan-section" aria-label="Explore CTA">
+      <div class="tan-inner">
+        <div class="tan-left">
+          <h2>Explore Your Next Adventure With Us</h2>
+          <p>Discover local hotspots and plan your trips effortlessly with our innovative platform.</p>
+          <div class="tan-cta">
+            <a href="explore.html" class="btn btn-light">Learn More</a>
+            <a href="#" class="btn btn-ghost">Sign Up ›</a>
+          </div>
+        </div>
+
+        <div class="tan-right">
+          <strong>Quick Links</strong>
+          <div class="quick-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms Of Service</a>
+            <a href="#">FAQs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="brand-row">
+        <div>
+          <div style="font-weight:700">JourneoLink</div>
+          <div style="font-size:13px;color:rgba(0,0,0,0.6)">© 2025 JOURNEOLINK. All Rights Reserved.</div>
+        </div>
+
+        <div class="socials" aria-label="social links">
+          <a href="#" class="facebook" title="facebook" aria-label="Facebook">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.2V12h2.2V9.7c0-2.2 1.3-3.5 3.3-3.5.95 0 1.95.17 1.95.17v2.15h-1.1c-1.1 0-1.45.69-1.45 1.4V12h2.47l-.39 2.9H14.1v7A10 10 0 0 0 22 12z"/>
+            </svg>
+          </a>
+          <a href="#" title="instagram" aria-label="Instagram">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.2A3.2 3.2 0 1 0 15.2 11 3.2 3.2 0 0 0 12 8.2zM18.6 6.4a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1z"/>
+            </svg>
+          </a>
+          <a href="#" title="x" aria-label="X">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M19.4 6.1c.3-.4.1-.9-.4-1.1-.4-.2-.9-.1-1.1.3L12 14.1 7.2 8.9c-.2-.3-.7-.4-1.1-.2-.4.2-.6.7-.4 1.1L10.3 15l-5.1 7.8c-.2.4 0 .9.4 1.1.2.1.4.1.6.1.3 0 .6-.2.8-.4L12 16.3l4.9 7.3c.2.3.5.4.8.4.2 0 .4 0 .6-.1.4-.2.6-.7.4-1.1L13.7 15z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

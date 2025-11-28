@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JourneyLink — Discover Your Next Adventure</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/index.css">
+
+  <style>
+    :root{
+      --bg:#d9a86d;
+      --accent:#e6b47a;
+      --muted:#dfe7d8;
+      --card-bg: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.06);
+      --green1:#2f5d2f;
+      --green2:#7c8e42;
+      --cta-btn:#d9a86d;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial; background:var(--bg); color:#fff}
+    a{color:inherit;text-decoration:none}
+
+    /* Header */
+    .site-header{
+      position:fixed;left:0;right:0;top:0;z-index:40;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:20px 40px;backdrop-filter: blur(6px);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),#ffdca8);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#2a2a2a;
+      box-shadow:0 4px 18px rgba(0,0,0,0.4)
+    }
+    .brand .name{font-weight:700;font-size:18px;letter-spacing:0.2px}
+
+    .nav-actions{display:flex;gap:12px;align-items:center}
+    .nav-actions button{border:1px solid rgba(255,255,255,0.18);background:transparent;padding:8px 14px;border-radius:999px;color:#fff}
+    .nav-actions .primary{background:transparent;border-color:rgba(255,255,255,0.26)}
+
+    /* Hero */
+    .hero{
+      min-height:72vh;
+      padding:120px 60px 60px;
+      display:flex;align-items:flex-start;
+      background-image: url('/assets/day.jpg');
+      background-size:cover;background-position:center;
+      position:relative;overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(17,30,23,0.55) 20%, rgba(39,51,34,0.8) 70%);
+      z-index:0;
+    }
+    .hero-inner{position:relative;z-index:2;max-width:1100px}
+    .kicker{color:#cfe6d5;font-weight:600;font-size:13px;margin-bottom:18px;opacity:0.9}
+    .headline{
+      font-size:56px;line-height:1.02;margin:0 0 18px;color:#ffdbae;font-weight:800;
+      text-shadow:0 8px 30px rgba(10,20,10,0.6)
+    }
+    .sub{max-width:700px;color:#e8f0e6;opacity:0.95;margin-bottom:24px;font-weight:500}
+    .cta-row{display:flex;gap:16px;align-items:center}
+    .btn{
+      padding:14px 28px;border-radius:999px;font-weight:700;border:0;cursor:pointer;
+      box-shadow:0 8px 30px rgba(0,0,0,0.35)
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#ffd6a6);color:#2b2b2b}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff}
+
+    /* Features section */
+    .features{
+      padding:60px 40px 120px;
+      background:linear-gradient(180deg, rgba(60,85,40,0.9), rgba(110,115,60,0.9));
+      text-align:center;color:#e8efd9;margin-top:-40px;position:relative;z-index:10;
+      box-shadow:0 -40px 80px rgba(0,0,0,0.65) inset;
+    }
+    .features h2{font-size:22px;margin:18px 0 40px;color:#eaf3e8;font-weight:700}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1100px;margin:0 auto}
+    .card{background:var(--card-bg);padding:22px;border-radius:6px;text-align:left;min-height:260px;display:flex;flex-direction:column;gap:14px}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:6px}
+    .card h3{font-size:16px;margin:0;color:#fff}
+    .card p{font-size:13px;color:#d6e6c9;line-height:1.35;margin:0 0 6px}
+    .card small{color:#cfe0c7;opacity:0.9}
+
+    /* New sections: services, promo, reviews */
+    .services{
+      background:#fff; color:#111; padding:48px 20px; text-align:center;
+    }
+    .services .container{max-width:1100px;margin:0 auto}
+    .services h2{margin:0 0 12px;font-size:20px}
+    .services p.lead{color:#555;margin:0 0 26px;max-width:900px;margin-left:auto;margin-right:auto}
+    .service-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 18px}
+    .service{padding:18px;border-radius:8px;background:#f8f8f8;border:1px solid #eee}
+    .service h4{margin:10px 0 6px;font-size:14px;color:#222}
+    .service p{font-size:13px;color:#444;margin:0}
+
+    .services .cta-group{display:flex;gap:12px;justify-content:center;margin-top:18px}
+    .btn-cta{background:var(--cta-btn);color:#2b2b2b;padding:10px 20px;border-radius:8px;border:0;font-weight:700;cursor:pointer}
+
+    .promo-section{
+      padding:48px 20px;
+      background:linear-gradient(180deg, rgba(60,85,40,0.95), rgba(110,115,60,0.95));
+      color:#f1f7ec;text-align:center;
+    }
+    .promo-section h2{font-size:28px;margin:0 0 8px}
+    .promo-section p{max-width:820px;margin:0 auto 18px;color:#e7f0de}
+
+    .reviews{
+      padding:48px 20px 80px;background:#fff;color:#111;text-align:center;
+    }
+    .reviews .container{max-width:840px;margin:0 auto}
+    .rating-head{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:18px}
+    .big-score{font-size:44px;font-weight:800;color:#222;margin-right:6px}
+    .stars{color:#ddd;font-size:26px}
+    .rating-bars{margin-top:18px;text-align:left}
+    .bar-row{display:flex;gap:12px;align-items:center;margin:8px 0}
+    .bar-row .label{width:60px;font-size:14px;color:#444}
+    .bar{flex:1;background:#eee;height:10px;border-radius:6px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#d9a86d);width:0%}
+    .write-btn{margin-top:18px;background:var(--cta-btn);border:0;padding:10px 20px;border-radius:6px;color:#222;font-weight:700;cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .headline{font-size:44px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .service-row{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:700px){
+      .site-header{padding:12px 20px}
+      .hero{padding:100px 20px 40px}
+      .headline{font-size:32px}
+      .cards{grid-template-columns:1fr}
+      .nav-actions{gap:8px}
+      .service-row{grid-template-columns:1fr}
+    }
+     .split-hero{
+      display:flex;gap:32px;align-items:center;padding:64px 20px;
+      background:linear-gradient(90deg,#39592f,#66793f);color:#fff;
+    }
+    .split-hero .left{flex:1;max-width:720px;padding:12px}
+    .split-hero .left h3{font-size:18px;margin:0 0 12px;opacity:0.9}
+    .split-hero .left h2{font-size:36px;margin:0 0 14px;line-height:1.05}
+    .split-hero .left p{color:rgba(235,245,225,0.9);max-width:520px}
+    .split-hero .left .controls{margin-top:18px;display:flex;gap:12px;align-items:center}
+    .split-hero .right{width:320px;flex-shrink:0;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.35)}
+    .split-hero img{display:block;width:100%;height:220px;object-fit:cover}
+
+    .tan-section{
+      background:#e3b66d;color:#111;padding:48px 20px 28px;
+    }
+    .tan-inner{max-width:1100px;margin:0 auto;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+    .tan-left{flex:1;min-width:260px}
+    .tan-left h2{font-size:28px;margin:0 0 12px;color:#1a1a1a}
+    .tan-left p{color:#2a2a2a;max-width:560px}
+    .tan-cta{margin-top:16px;display:flex;gap:12px;align-items:center}
+    .tan-right{min-width:220px}
+    .tan-footer-row{display:none}
+    .site-footer{padding:18px 20px;background:#c99a58;color:#111;text-align:left}
+    .site-footer .brand-row{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(0,0,0,0.06);padding-top:16px}
+    .site-footer .links{display:flex;gap:14px;align-items:center}
+    .socials{display:flex;gap:10px;align-items:center}
+    .socials a{display:inline-block;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;text-align:center;line-height:30px;font-weight:700;text-decoration:none}
+    @media (max-width:800px){
+      .split-hero{flex-direction:column;align-items:flex-start}
+      .split-hero .right{width:100%}
+      .tan-inner{flex-direction:column;align-items:flex-start}
+      .tan-footer-row{justify-content:flex-start}
+    }
+    /* footer styles (added / replaced) */
+    .tan-section{background:var(--tan);color:#111;padding:44px 20px}
+    .tan-inner{max-width:1100px;margin:0 auto;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+    .tan-left{flex:1;min-width:260px}
+    .tan-left h2{font-size:28px;margin:0 0 10px}
+    .tan-left p{color:#2a2a2a}
+    .tan-cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn-light{background:#fff;color:#222}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.12);color:#111}
+
+    .tan-right{min-width:220px}
+    .quick-links{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .quick-links a{color:#111;font-size:14px}
+
+    footer.site-footer{background:#c99a58;padding:18px 20px;color:#111}
+    .brand-row{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(0,0,0,0.06);padding-top:12px}
+    .socials{display:flex;gap:10px;align-items:center}
+    .socials a{display:inline-flex;width:36px;height:36px;border-radius:50%;background:#111;align-items:center;justify-content:center;text-decoration:none;transition:transform .12s ease}
+    .socials .icon{width:16px;height:16px;fill:#fff;transition:fill .12s ease,transform .12s ease}
+    .socials a.facebook:hover .icon{fill:#1877F2;transform:scale(1.05)}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">JL</div>
+      <div class="name">JourneoLink</div>
+    </div>
+
+    <nav class="nav-actions">
+      <button class="ghost">Log In</button>
+      <button class="primary" style="background:transparent;border:1px solid rgba(255,255,255,0.18)">Sign Up</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" role="region" aria-label="Hero banner">
+      <div class="hero-inner">
+        <div class="kicker">WEBDEV UPDATED UI</div>
+        <h1 class="headline">Discover Your<br/>Next Adventure<br/>With JourneoLink</h1>
+        <p class="sub">Find destinations, book rides, and explore with confidence. Discover curated spots and community‑driven recommendations.</p>
+          <div class="cta-row">
+      <a href="explore.html" class="btn btn-primary" role="button">Explore</a>
+      <button class="btn btn-ghost">Learn More</button>
+    </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Explore features">
+      <h2>Explore a vibrant community of travelers sharing their favorite destinations.</h2>
+
+      <div class="cards">
+        <article class="card">
+          <img src="/assets/card1.jpg" alt="City at night">
+          <h3>Stay updated with real-time information</h3>
+          <p>Our platform connects you with verified local spots and travel insights.</p>
+          <small>Discover ›</small>
+        </article>
+
+        <article class="card">
+          <img src="/assets/card2.png" alt="Working on laptop">
+          <h3>Engage with posts from admins and business owners</h3>
+          <p>Get the latest information on entrance fees, schedules, and more.</p>
+          <small>Connect ›</small>
+        </article>
+
+        <article class="card">
+          <img src="/assets/card3.png" alt="Group discussion">
+          <h3>Join a community where recommendations matter</h3>
+          <p>Share your adventures and help others discover hidden gems.</p>
+          <small>Share ›</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- New content inserted after scrolling -->
+    <section class="services" aria-label="Car rentals and driver services">
+      <div class="container">
+        <h2>Convenient Car Rentals and Driver Services</h2>
+        <p class="lead">Discover our seamless car rental service designed for your travel needs. Choose from a variety of vehicle types and hire a trusted driver for a hassle‑free journey.</p>
+
+        <div class="service-row">
+          <div class="service">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="" style="width:100%;border-radius:6px;height:120px;object-fit:cover">
+            <h4>Reliable Drivers for Your Peace of Mind</h4>
+            <p>Experienced local drivers who know the city and ensure safety.</p>
+          </div>
+          <div class="service">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="" style="width:100%;border-radius:6px;height:120px;object-fit:cover">
+            <h4>Verified Vehicles & Flexible Options</h4>
+            <p>Choose from a range of cars to match your itinerary and budget.</p>
+          </div>
+          <div class="service">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="" style="width:100%;border-radius:6px;height:120px;object-fit:cover">
+            <h4>Driver-Assisted Tours & More</h4>
+            <p>Optional driver-guided tours to help you discover local highlights.</p>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <button class="btn-cta">Learn More</button>
+          <button class="btn-ghost">Apply now ›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Hero Section -->
+    <section class="split-hero" aria-label="Gateway to effortless travel">
+      <div class="left">
+        <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:12px">Explore</div>
+        <h2>Your Gateway to Effortless Travel Adventures</h2>
+        <p>At JOURNEOLINK.PH, we strive to simplify your travel experience by providing personalized recommendations for local attractions and hangout spots. Our mission is to make your journeys safer and more enjoyable through reliable services and accurate information.</p>
+        <div class="controls">
+          <button class="btn btn-light">Learn More</button>
+          <button class="btn btn-ghost">Sign Up ›</button>
+        </div>
+      </div>
+      <div class="right">
+        <img src="/assets/up_day.png  "Tree-lined road">
+      </div>
+    </section>
+
+    <!-- Tan CTA Section -->
+    <section class="tan-section">
+      <div class="tan-inner">
+        <div class="tan-left">
+          <h2>Explore Your Next Adventure With Us</h2>
+          <p>Discover Local Hotspots And Plan Your Trips Effortlessly With Our Innovative Platform.</p>
+          <div class="tan-cta">
+            <button class="btn btn-light">Learn More</button>
+            <button class="btn btn-ghost">Sign Up ›</button>
+          </div>
+        </div>
+        <div class="tan-right">
+          <div style="font-weight:700;margin-bottom:12px">Quick Links</div>
+          <div class="quick-links">
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+            <a href="privacypolicy.html">Privacy Policy</a>
+            <a href="termofservice.html">Terms Of Service</a>
+            <a href="faq.html">FAQs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="brand-row">
+        <div>
+          <div style="font-weight:700">JourneoLink</div>
+          <div style="font-size:13px;color:rgba(0,0,0,0.6)">© 2025 JOURNEOLINK. All Rights Reserved.</div>
+        </div>
+
+        <div class="socials" aria-label="social links">
+          <a href="#" class="facebook" title="facebook" aria-label="Facebook">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.2V12h2.2V9.7c0-2.2 1.3-3.5 3.3-3.5.95 0 1.95.17 1.95.17v2.15h-1.1c-1.1 0-1.45.69-1.45 1.4V12h2.47l-.39 2.9H14.1v7A10 10 0 0 0 22 12z"/>
+            </svg>
+          </a>
+          <a href="#" title="instagram" aria-label="Instagram">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.2A3.2 3.2 0 1 0 15.2 11 3.2 3.2 0 0 0 12 8.2zM18.6 6.4a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1z"/>
+            </svg>
+          </a>
+          <a href="#" title="x" aria-label="X">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M19.4 6.1c.3-.4.1-.9-.4-1.1-.4-.2-.9-.1-1.1.3L12 14.1 7.2 8.9c-.2-.3-.7-.4-1.1-.2-.4.2-.6.7-.4 1.1L10.3 15l-5.1 7.8c-.2.4 0 .9.4 1.1.2.1.4.1.6.1.3 0 .6-.2.8-.4L12 16.3l4.9 7.3c.2.3.5.4.8.4.2 0 .4 0 .6-.1.4-.2.6-.7.4-1.1L13.7 15z"/>
+            </svg>
+          </a>
+      </nav>
+    </div>
+    </footer>
+  </main>
+</body>
+</html>

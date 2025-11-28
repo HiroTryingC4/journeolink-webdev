@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JourneoLink Blog — Stories & Local Guides</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#2f4b2c;
+      --hero-img: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1900&auto=format&fit=crop&ixlib=rb-4.0.3&s=0a2f81413c2d8418f1c7edc1a2ef7d2b');
+      --card:#293a27;
+      --muted:#cfe6d5;
+      --accent:#d9a86d;
+      --panel:#7f8e4f;
+      --light:#f4f4f4;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial;background:linear-gradient(180deg,#2d4b2a 0%, #3f5a33 60%);color:#fff}
+    a{color:inherit;text-decoration:none}
+
+    .site-header{
+      position:fixed;left:0;right:0;top:0;z-index:40;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 34px;backdrop-filter: blur(6px);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),#ffdca8);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#2a2a2a
+    }
+    .brand .name{font-weight:700;font-size:18px}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .nav-actions a{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);color:#fff;font-weight:600}
+
+    /* hero */
+    .hero{
+      height:320px;background-image:var(--hero-img);background-size:cover;background-position:center;
+      display:flex;align-items:center;justify-content:center;position:relative;margin-top:12px;
+      border-bottom-left-radius:8px;border-bottom-right-radius:8px;overflow:hidden;
+    }
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(16,28,19,0.45), rgba(16,28,19,0.75));}
+    .hero-inner{position:relative;z-index:2;text-align:center;max-width:1100px;padding:28px}
+    .hero-inner h1{margin:0;color:#fff;font-size:34px;font-weight:800}
+    .hero-inner p{margin:8px 0 0;color:var(--muted);max-width:820px;margin-left:auto;margin-right:auto}
+
+    /* layout */
+    .wrap{max-width:1100px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:1fr 320px;gap:26px}
+    .list{display:flex;flex-direction:column;gap:18px}
+    .post{
+      display:flex;gap:14px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.06));
+      padding:14px;border-radius:10px;align-items:flex-start;
+      box-shadow:0 8px 20px rgba(0,0,0,0.35)
+    }
+    .post img{width:120px;height:80px;object-fit:cover;border-radius:8px;flex-shrink:0}
+    .post .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+    .post h3{margin:0 0 6px;font-size:16px;color:#fff}
+    .post p{margin:0;color:#d7e6c9;font-size:13px}
+
+    /* sidebar */
+    .aside{display:flex;flex-direction:column;gap:16px}
+    .panel{background:rgba(255,255,255,0.06);padding:16px;border-radius:10px;color:#fff}
+    .about h4{margin:0 0 8px;font-size:15px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tag{background:rgba(0,0,0,0.14);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--light)}
+    .read-more{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700}
+
+    /* small cards in sidebar */
+    .small-list{display:flex;flex-direction:column;gap:12px}
+    .small-item{display:flex;gap:10px;align-items:center}
+    .small-item img{width:70px;height:50px;object-fit:cover;border-radius:6px;flex-shrink:0}
+    .small-item p{margin:0;font-size:13px;color:#e8f1dd}
+
+    /* footer note */
+    .bottom-space{height:56px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .wrap{grid-template-columns:1fr 300px}
+    }
+    @media (max-width:760px){
+      .wrap{grid-template-columns:1fr;padding:0 14px}
+      .aside{order:2}
+      .hero{height:260px}
+      .post img{display:none}
+    }
+         .split-hero{
+      display:flex;gap:32px;align-items:center;padding:64px 20px;
+      background:linear-gradient(90deg,#39592f,#66793f);color:#fff;
+    }
+    .split-hero .left{flex:1;max-width:720px;padding:12px}
+    .split-hero .left h3{font-size:18px;margin:0 0 12px;opacity:0.9}
+    .split-hero .left h2{font-size:36px;margin:0 0 14px;line-height:1.05}
+    .split-hero .left p{color:rgba(235,245,225,0.9);max-width:520px}
+    .split-hero .left .controls{margin-top:18px;display:flex;gap:12px;align-items:center}
+    .split-hero .right{width:320px;flex-shrink:0;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.35)}
+    .split-hero img{display:block;width:100%;height:220px;object-fit:cover}
+
+    .tan-section{
+      background:#e3b66d;color:#111;padding:48px 20px 28px;
+    }
+    .tan-inner{max-width:1100px;margin:0 auto;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+    .tan-left{flex:1;min-width:260px}
+    .tan-left h2{font-size:28px;margin:0 0 12px;color:#1a1a1a}
+    .tan-left p{color:#2a2a2a;max-width:560px}
+    .tan-cta{margin-top:16px;display:flex;gap:12px;align-items:center}
+    .tan-right{min-width:220px}
+    .tan-footer-row{display:flex;gap:20px;align-items:center;justify-content:flex-end;margin-top:18px;width:100%}
+    .site-footer{padding:18px 20px;background:#c99a58;color:#111;text-align:left}
+    .site-footer .brand-row{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .site-footer .links{display:flex;gap:14px;align-items:center}
+    .socials{display:flex;gap:10px;align-items:center}
+    .socials a{display:inline-block;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;text-align:center;line-height:30px;font-weight:700;text-decoration:none}
+    @media (max-width:800px){
+      .split-hero{flex-direction:column;align-items:flex-start}
+      .split-hero .right{width:100%}
+      .tan-inner{flex-direction:column;align-items:flex-start}
+      .tan-footer-row{justify-content:flex-start}
+    }
+    /* footer styles (added / replaced) */
+    .tan-section{background:var(--tan);color:#111;padding:44px 20px}
+    .tan-inner{max-width:1100px;margin:0 auto;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+    .tan-left{flex:1;min-width:260px}
+    .tan-left h2{font-size:28px;margin:0 0 10px}
+    .tan-left p{color:#2a2a2a}
+    .tan-cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn-light{background:#fff;color:#222}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.12);color:#111}
+
+    .tan-right{min-width:220px}
+    .quick-links{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .quick-links a{color:#111;font-size:14px}
+
+    footer.site-footer{background:#c99a58;padding:18px 20px;color:#111}
+    .brand-row{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(0,0,0,0.06);padding-top:12px}
+    .socials{display:flex;gap:10px;align-items:center}
+    .socials a{display:inline-flex;width:36px;height:36px;border-radius:50%;background:#111;align-items:center;justify-content:center;text-decoration:none;transition:transform .12s ease}
+    .socials .icon{width:16px;height:16px;fill:#fff;transition:fill .12s ease,transform .12s ease}
+    .socials a.facebook:hover .icon{fill:#1877F2;transform:scale(1.05)}
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <div class="logo">JL</div>
+      <div class="name">JourneoLink</div>
+    </div>
+
+    <nav class="nav-actions" role="navigation" aria-label="Top">
+      <a href="index.html">Home</a>
+      <a href="#">Log In</a>
+      <a href="#">Sign Up</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Blog hero">
+      <div class="hero-inner">
+        <h1>JourneoLink Blog</h1>
+        <p>Stories, tips, and local guides from Quezon City and beyond.</p>
+      </div>
+    </section>
+
+    <div class="wrap" role="main">
+      <div class="list" aria-live="polite">
+        <!-- Post 1 -->
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1505765051002-4b5b5be1b4f9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=acd9b2b3bde8f6bb7bcb2b98ea6f42d6" alt="">
+          <div>
+            <div class="meta">By Admin · Oct 2025 · 6 mins read</div>
+            <h3>Top 10 Hidden Gems In Quezon City</h3>
+            <p>Stories, tips, and local guides from Quezon City and beyond. <a class="read-more" href="#">Read More ›</a></p>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7e6f6fb6a0b3c6a3d3d7b6e5f7c4d2" alt="">
+          <div>
+            <div class="meta">By Admin · Oct 2025 · 5 mins read</div>
+            <h3>How To Get Around Safely</h3>
+            <p>Tips on safe travel, local transport and navigating the city. <a class="read-more" href="#">Read More ›</a></p>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+          <div>
+            <div class="meta">By Admin · Oct 2025 · 6 mins read</div>
+            <h3>Local Business Spotlight : Family Owned Eats</h3>
+            <p>Stories of small businesses and where to find them. <a class="read-more" href="#">Read More ›</a></p>
+          </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+          <div>
+            <div class="meta">By Admin · Oct 2025 · 6 mins read</div>
+            <h3>Weekend Itinerary: 48 Hours In Quezon City</h3>
+            <p>A complete two-day adventure guide — from local eats to cultural must-visits. <a class="read-more" href="#">Read More ›</a></p>
+          </div>
+        </article>
+
+        <!-- Post 5 -->
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+          <div>
+            <div class="meta">By Admin · Oct 2025 · 6 mins read</div>
+            <h3>Budget-Friendly Adventures: Things To Do Under P500</h3>
+            <p>Explore QC without breaking the bank — fun, affordable experiences under P500. <a class="read-more" href="#">Read More ›</a></p>
+          </div>
+        </article>
+
+        <!-- Post 6 -->
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1523475496153-3d6ccf2f6a34?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+          <div>
+            <div class="meta">By Admin · Oct 2025 · 5 mins read</div>
+            <h3>Café Hopping In QC: Instagrammable Spots For Coffee Lovers</h3>
+            <p>Discover the best cafés around Quezon City where every cup comes with cozy vibes. <a class="read-more" href="#">Read More ›</a></p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="aside" role="complementary" aria-label="Sidebar">
+        <div class="panel about">
+          <h4>About the blog</h4>
+          <p>Helpful guides and local stories to help you explore with confidence.</p>
+        </div>
+
+        <div class="panel">
+          <h4>Popular Tags</h4>
+          <div class="tags">
+            <span class="tag">Food</span>
+            <span class="tag">Transit</span>
+            <span class="tag">Events</span>
+            <span class="tag">Guides</span>
+            <span class="tag">Hidden Gems</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4>Recent highlights</h4>
+          <div class="small-list">
+            <div class="small-item"><img src="https://images.unsplash.com/photo-1509228627151-4d5f6e1b5b79?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt=""><p>Top 10 Hidden Gems In Quezon City</p></div>
+            <div class="small-item"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt=""><p>How To Get Around Safely</p></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="bottom-space" aria-hidden="true"></div>
+        <section class="tan-section" aria-label="Explore CTA and footer">
+      <div class="tan-inner">
+        <div class="tan-left">
+          <h2>Explore Your Next Adventure With Us</h2>
+          <p>Discover Local Hotspots And Plan Your Trips Effortlessly With Our Innovative Platform.</p>
+          <div class="tan-cta">
+            <button class="btn-cta" style="background:#c0853e;color:#fff">Learn More</button>
+            <button class="btn-ghost" style="border-color:rgba(0,0,0,0.12);color:#1a1a1a;background:transparent">Apply Now ›</button>
+          </div>
+        </div>
+
+        <div class="tan-right">
+          <strong>Quick Links</strong>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+            <a href="#" style="color:#111;text-decoration:none">About Us</a>
+            <a href="#" style="color:#111;text-decoration:none">Contact Us</a>
+            <a href="#" style="color:#111;text-decoration:none">Privacy Policy</a>
+            <a href="#" style="color:#111;text-decoration:none">Terms Of Service</a>
+            <a href="#" style="color:#111;text-decoration:none">FAQs</a>
+          </div>
+        </div>
+
+        <div class="tan-footer-row" style="width:100%;">
+          <div>JourneoLink</div>
+          <div style="margin-left:auto">© 2025 JOURNEOLINK. All Rights Reserved.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: simple footer with socials -->
+     <footer class="site-footer" role="contentinfo">
+      <div class="brand-row">
+        <div>
+          <div style="font-weight:700">JourneoLink</div>
+          <div style="font-size:13px;color:rgba(255, 255, 255, 0.6)">© 2025 JOURNEOLINK. All Rights Reserved.</div>
+        </div>
+
+        <div class="socials" aria-label="social links">
+          <a href="#" class="facebook" title="facebook" aria-label="Facebook">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.2V12h2.2V9.7c0-2.2 1.3-3.5 3.3-3.5.95 0 1.95.17 1.95.17v2.15h-1.1c-1.1 0-1.45.69-1.45 1.4V12h2.47l-.39 2.9H14.1v7A10 10 0 0 0 22 12z"/>
+            </svg>
+          </a>
+          <a href="#" title="instagram" aria-label="Instagram">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.2A3.2 3.2 0 1 0 15.2 11 3.2 3.2 0 0 0 12 8.2zM18.6 6.4a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1z"/>
+            </svg>
+          </a>
+          <a href="#" title="x" aria-label="X">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M19.4 6.1c.3-.4.1-.9-.4-1.1-.4-.2-.9-.1-1.1.3L12 14.1 7.2 8.9c-.2-.3-.7-.4-1.1-.2-.4.2-.6.7-.4 1.1L10.3 15l-5.1 7.8c-.2.4 0 .9.4 1.1.2.1.4.1.6.1.3 0 .6-.2.8-.4L12 16.3l4.9 7.3c.2.3.5.4.8.4.2 0 .4 0 .6-.1.4-.2.6-.7.4-1.1L13.7 15z"/>
+            </svg>
+          </a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

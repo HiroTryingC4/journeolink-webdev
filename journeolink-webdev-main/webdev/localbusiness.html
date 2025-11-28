@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How to Get Around Safely</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #39592f;
+      --accent: #e6b47a;
+      --muted: #dfe7d8;
+      --card-bg: #f8f8f8;
+      --text-dark: #111;
+      --text-light: #fff;
+      --hover-bg: rgba(0, 0, 0, 0.1);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text-light); }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 28px; background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), #ffdca8);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; color: #2a2a2a;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+    .brand .name { font-weight: 700; }
+    .nav-actions {
+      display: flex; gap: 10px; align-items: center;
+    }
+    .nav-actions a {
+      padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.06); background: #fff; font-weight: 600; color: #222;
+    }
+  
+    .brand-row {
+      max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06); padding-top: 12px;
+    }
+    .socials {
+      display: flex; gap: 10px; align-items: center;
+    }
+    .socials a {
+      display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: #111; align-items: center; justify-content: center;
+      text-decoration: none; transition: transform 0.12s ease;
+    }
+    .socials .icon {
+      width: 16px; height: 16px; fill: #fff; transition: fill 0.12s ease, transform 0.12s ease;
+    }
+    .socials a.facebook:hover .icon {
+      fill: #1877F2; transform: scale(1.05);
+    }
+    .content {
+      padding: 80px 20px 40px; max-width: 1100px; margin: 0 auto;
+    }
+    .content h1 {
+      font-size: 36px; margin-bottom: 16px; color: #ffdbae; text-align: center;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .content p {
+      font-size: 18px; color: #e8f0e6; text-align: center; margin-bottom: 32px;
+    }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+    }
+    .gallery-item {
+      border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: scale(1.05); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+    .gallery-item img {
+      width: 100%; height: 180px; object-fit: cover;
+    }
+    .gallery-item h3 {
+      font-size: 16px; margin: 8px 0; color: #fff; text-align: center;
+    }
+    .places {
+      margin-top: 32px; padding: 16px; background: var(--card-bg); border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .places h2 {
+      font-size: 24px; margin-bottom: 16px; color: var(--text-dark);
+      text-align: center;
+    }
+    .place {
+      padding: 16px; background: var(--bg); color: var(--text-light); border-radius: 8px; margin-bottom: 16px;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .place:hover {
+      background: var(--hover-bg); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .place h3 {
+      font-size: 18px; margin-bottom: 8px;
+    }
+    .place p {
+      font-size: 14px; margin: 0;
+    }
+     /* tan CTA + footer */
+    .tan-section {
+      background: var(--tan);
+      color: #111;
+      padding: 44px 20px;
+    
+        background: #c99a58;
+    }
+    .tan-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .tan-left {
+      flex: 1;
+      min-width: 260px;
+    }
+    .tan-left h2 {
+      font-size: 28px;
+      margin: 0 0 10px;
+    }
+    .tan-left p {
+      color: #2a2a2a;
+    }
+    .tan-cta {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-light {
+      background: #fff;
+      color: #222;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      color: #111;
+    }
+    .tan-right {
+      min-width: 220px;
+      text-align: center; /* Center align quick links */
+    }
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center; /* Center align quick links */
+    }
+    footer.site-footer {
+      background: #c99a58;
+      padding: 18px 20px;
+      color: #111;
+    }
+    .brand-row {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding-top: 12px;
+    }
+    .socials {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center; /* Center align social media buttons */
+    }
+    .socials a {
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #111;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+    .socials .icon {
+      width: 16px;
+      height: 16px;
+      fill: #fff;
+      transition: fill 0.12s ease, transform 0.12s ease;
+    }
+    .socials a.facebook:hover .icon {
+      fill: #1877F2;
+      transform: scale(1.05);
+    }
+    @media (max-width: 820px) {
+      .tan-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .brand-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+    .hero-section {
+      position: relative;
+      background-image: url('/assets/hero-background.jpg'); /* Replace with your image path */
+      background-size: cover;
+      background-position: center;
+      color: var(--text-light);
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5); /* Add overlay for better text visibility */
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-content h1 {
+      font-size: 48px;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .hero-content p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .back-button {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 20px;
+      background: var(--accent);
+      color: var(--text-dark);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    .back-button:hover {
+      background: #d49f3a;
+    }
+    .highlight {
+      background: #ffdca8; /* Light yellow background for visibility */
+      color: #000; /* Black text for better contrast */
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-top: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .highlight strong {
+      font-weight: 700;
+    }
+
+    /* new: intro card + callout styles */
+    .intro-card{
+      background: #fff;
+      color: #111;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 900px;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+    .callout {
+      background: #e6b47a;
+      color: #14220f;
+      padding: 14px 18px;
+      border-radius: 8px;
+      max-width: 900px;
+      margin: 18px auto;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .spot-image {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      max-width: 900px;
+      margin: 18px auto;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+      object-fit: cover;
+      height: 420px;
+    }
+    .article-heading {
+      font-size: 28px;
+      margin-top: 18px;
+      color: #ffffff;
+      font-weight: 800;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+    .article-lead {
+      color: #e8f0e6;
+      max-width: 900px;
+      margin: 12px auto 0;
+      line-height: 1.6;
+    }
+
+    /* business card styles */
+    .biz-list { max-width:900px; margin: 18px auto; display: grid; gap:16px; }
+    .biz-card{
+      background:#fff;
+      color:#14220f;
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .biz-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .biz-title { font-weight:700; color:#2f4b2f; }
+    .biz-pill {
+      background:#f0d6a0;
+      color:#5a3f1a;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.03);
+    }
+    .biz-desc { color:#444; font-size:15px; line-height:1.5; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <div class="logo">JL</div>
+      <div class="name">JourneoLink</div>
+    </div>
+    <nav class="nav-actions" role="navigation" aria-label="Top">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Blog</a>
+      <a href="#">Log In</a>
+      <a href="#">Sign Up</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Local business Spotlight: Family Owned Eats</h1>
+        <p class="byline" style="color:#e8f0e6; margin-top:10px; font-weight:600;">By Admin · Oct 2025 · 4 mins read</p>
+        <p style="margin-top:18px; max-width:720px; margin-left:auto; margin-right:auto;">
+          A heartwarming look at Family Owned Eats — a neighborhood kitchen known for its comforting plates, friendly service, and multi‑generational recipes. We sat down with the owners to learn what makes this local gem special.
+        </p>
+      </div>
+    </section>
+
+    <!-- updated content block (replaces previous .content section) -->
+    <section class="content">
+      <a href="index.html" class="back-button">← Back to Home</a>
+
+      <div class="intro-card">
+        <p style="margin:0; color:#111;">
+          Nothing beats the warmth of a home-cooked meal — especially when it comes from a proud QC local. This month, we’re featuring small, family-run eateries that have been serving comfort food for generations. Discover where to get the best pancit, kakanin, or silog meals made with heart and heritage.
+        </p>
+      </div>
+
+      <!-- new: local business list (matches Figma) -->
+      <div class="biz-list">
+        <article class="biz-card" aria-labelledby="biz1">
+          <div class="biz-row">
+            <div id="biz1" class="biz-title">Aling Nena’s Panciteria</div>
+            <div class="biz-pill">Specialty: Traditional Pancit</div>
+          </div>
+          <div class="biz-desc">Tucked in a quiet neighborhood, it’s been serving pancit since the 1970s — a simple, authentic spot beloved by locals.</div>
+        </article>
+
+        <article class="biz-card" aria-labelledby="biz2">
+          <div class="biz-row">
+            <div id="biz2" class="biz-title">Lola’s Kakanin Corner</div>
+            <div class="biz-pill">Specialty: Traditional Kakanin</div>
+          </div>
+          <div class="biz-desc">Where recipes are passed down through generations. These homestyle treats are made fresh daily and rarely disappoint.</div>
+        </article>
+      </div>
+      <!-- end business list -->
+
+      <div class="callout">
+        Support local, eat local — every bite helps sustain our community.
+      </div>
+
+      <img class="spot-image" src="/assets/local-eats-interior.jpg" alt="Family Owned Eats interior">
+
+      <h2 class="article-heading">Stories Behind Every Dish</h2>
+      <p class="article-lead">
+        Behind every delicious dish is a story and a family that keeps the recipe alive. Family Owned Eats has been the backbone of local dining, offering meals that remind patrons of home. From recipes inherited across generations to produce sourced from nearby markets, the care is visible with every plate.
+      </p>
+
+      <h3 style="color:#ffdbae; margin-top:24px;">What to Order</h3>
+      <ul style="max-width:900px; margin:12px auto 0; color:#e8f0e6; line-height:1.6;">
+        <li><strong>Signature Adobo Bowl</strong> — slow‑braised to tender perfection.</li>
+        <li><strong>House‑made Pancit</strong> — perfect for sharing at celebrations.</li>
+        <li><strong>Daily Lumpia</strong> — a morning favorite, served fresh.</li>
+      </ul>
+
+      <div class="places" style="margin-top:28px;">
+        <h2>Support Local</h2>
+        <p style="color:#000;">
+          JourneoLink highlights community businesses that bring character to the city. Visiting family‑run spots like Family Owned Eats helps sustain local traditions and small economies.
+        </p>
+
+        <div class="highlight">
+          <p style="color:#000;"><strong>Credits & Disclaimer:</strong> This spotlight is for content development purposes under the JourneoLink project. Details are illustrative and may not reflect current business hours, menu items, or prices.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <section class="tan-section" aria-label="Explore CTA">
+    <div class="tan-inner">
+      <div class="tan-left">
+        <h2>Explore Your Next Adventure With Us</h2>
+        <p>Discover local hotspots and plan your trips effortlessly with our innovative platform.</p>
+        <div class="tan-cta">
+          <a href="explore.html" class="btn btn-light">Learn More</a>
+          <a href="#" class="btn btn-ghost">Sign Up ›</a>
+        </div>
+      </div>
+
+      <div class="tan-right">
+        <strong>Quick Links</strong>
+        <div class="quick-links">
+          <a href="#">About Us</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms Of Service</a>
+          <a href="#">FAQs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="brand-row">
+      <div>
+        <div style="font-weight:700">JourneoLink</div>
+        <div style="font-size:13px;color:rgba(0,0,0,0.6)">© 2025 JOURNEOLINK. All Rights Reserved.</div>
+      </div>
+
+      <div class="socials" aria-label="social links">
+        <a href="#" class="facebook" title="facebook" aria-label="Facebook">
+          <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.2V12h2.2V9.7c0-2.2 1.3-3.5 3.3-3.5.95 0 1.95.17 1.95.17v2.15h-1.1c-1.1 0-1.45.69-1.45 1.4V12h2.47l-.39 2.9H14.1v7A10 10 0 0 0 22 12z"/>
+          </svg>
+        </a>
+        <a href="#" title="instagram" aria-label="Instagram">
+          <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.2A3.2 3.2 0 1 0 15.2 11 3.2 3.2 0 0 0 12 8.2zM18.6 6.4a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1z"/>
+          </svg>
+        </a>
+        <a href="#" title="x" aria-label="X">
+          <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M19.4 6.1c.3-.4.1-.9-.4-1.1-.4-.2-.9-.1-1.1.3L12 14.1 7.2 8.9c-.2-.3-.7-.4-1.1-.2-.4.2-.6.7-.4 1.1L10.3 15l-5.1 7.8c-.2.4 0 .9.4 1.1.2.1.4.1.6.1.3 0 .6-.2.8-.4L12 16.3l4.9 7.3c.2.3.5.4.8.4.2 0 .4 0 .6-.1.4-.2.6-.7.4-1.1L13.7 15z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
